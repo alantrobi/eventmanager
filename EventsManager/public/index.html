@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Manager Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🗓️ Event Manager</h1>
+        <nav>
+            <button id="home-btn">Home</button>
+            <button id="admin-login-btn">Admin Login</button>
+            <button id="admin-panel-btn" class="hidden">Admin Panel</button>
+            <button id="logout-btn" class="hidden">Logout</button>
+        </nav>
+    </header>
+    <main id="app-root">
+        <div id="setup-view" class="view hidden">
+            <h2>Welcome! Create Admin Passcode</h2>
+            <form id="setup-form">
+                <input type="password" name="passcode" placeholder="Enter new passcode" required>
+                <button type="submit">Save</button>
+            </form>
+        </div>
+        <div id="login-view" class="view hidden">
+            <h2>Admin Login</h2>
+            <form id="login-form">
+                <input type="password" name="passcode" placeholder="Enter passcode" required>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+        <div id="events-list-view" class="view">
+            <h2>Upcoming Events</h2>
+            <div id="events-container"></div>
+        </div>
+        <div id="admin-panel-view" class="view hidden">
+            <h2>Admin Panel</h2>
+            <div class="admin-actions">
+                <button id="show-create-event-form-btn">+ Create New Event</button>
+                <button id="cleanup-btn" class="btn-danger">Cleanup Cancelled</button>
+            </div>
+            <form id="create-event-form" class="hidden card">
+                <h3>Create Event</h3>
+                <input type="text" name="name" placeholder="Event Title" required>
+                <input type="date" name="date" required>
+                <input type="number" name="max" placeholder="Max Seats" min="1" required>
+                <button type="submit">Create</button>
+            </form>
+            <h3>Manage Events</h3>
+            <div id="admin-events-container"></div>
+        </div>
+        <div id="modal-backdrop" class="hidden">
+            <div id="modal-content">
+                <button id="modal-close-btn">&times;</button>
+                <div id="modal-body"></div>
+            </div>
+        </div>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
